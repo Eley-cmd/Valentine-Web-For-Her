@@ -1,0 +1,94 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body{
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    font-family: sans-serif;
+    align-items: center;
+}
+
+@keyframes floatingContainer {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* Heart container */
+.hearts {
+  position: fixed;
+  inset: 0;
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Heart base */
+.heart {
+  position: absolute;
+  bottom: -120px;
+  --scale: 1; /* default */
+}
+
+/* Heart shape */
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 50px;
+  height: 80px;
+  border-radius: 50px 50px 0 0;
+  top: 0;
+}
+
+.heart::before {
+  left: 50px;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+}
+
+.heart::after {
+  left: 0;
+  transform: rotate(45deg);
+  transform-origin: 100% 100%;
+}
+
+/* Individual heart sizes & positions */
+.a1 { right: 10%; --scale: 0.6; animation: slideUp 4s linear infinite, sideSway 2s ease-in-out infinite alternate; }
+.a2 { left: 25%; --scale: 0.6; animation: slideUp 5s linear infinite, sideSway 3s ease-in-out infinite alternate; }
+.a3 { left: 40%; --scale: 0.5; animation: slideUp 6s linear infinite, sideSway 4s ease-in-out infinite alternate; }
+.a4 { left: 60%; --scale: 1.0; animation: slideUp 7s linear infinite, sideSway 2.5s ease-in-out infinite alternate; }
+.a5 { left: 75%; --scale: 1.2; animation: slideUp 8s linear infinite, sideSway 3.5s ease-in-out infinite alternate; }
+.a6 { right: 90%; --scale: 1.1; animation: slideUp 9s linear infinite, sideSway 4.5s ease-in-out infinite alternate; }
+
+/* Vertical movement */
+@keyframes slideUp {
+  0% {
+    transform: translateY(0) scale(var(--scale));
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% {
+    transform: translateY(-900px) scale(var(--scale));
+    opacity: 0;
+  }
+}
+
+/* Horizontal sway */
+@keyframes sideSway {
+  0% { margin-left: 0; }
+  50% { margin-right: 60px; }
+  100% { margin-left: 60px; }
+}
+
+
